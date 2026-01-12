@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة عيد ميلاد عبد العزيز 🎮🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+      overflow: hidden;
+    }
+    .screen {
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      border-radius: 20px;
+      padding: 30px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      display: none;
+      animation: fade 1s ease;
+    }
+    .screen.active { display: block; }
+
+    h1, h2 { color: #764ba2; }
+
+    button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+
+    .choices button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 30px;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-100vh); }
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- خلفية متحركة -->
+  <div class="floating" style="left:10%">🎈</div>
+  <div class="floating" style="left:40%; animation-delay:1s">🎂</div>
+  <div class="floating" style="left:70%; animation-delay:2s">🎉</div>
+
+  <!-- الشاشة 1 -->
+  <div class="screen active" id="screen1">
+    <h1>🎮 مرحبًا بك</h1>
+    <p>هذه ليست رسالة عادية…<br>إنها مهمة خاصة 🎯</p>
+    <button onclick="goTo('screen2')">ابدأ اللعبة</button>
+  </div>
+
+  <!-- الشاشة 2 -->
+  <div class="screen" id="screen2">
+    <h2>سؤال سريع 🤔</h2>
+    <p>من الشخص المميز اليوم؟</p>
+    <div class="choices">
+      <button onclick="wrong()">شخص عادي</button>
+      <button onclick="goTo('screen3')">ازووو⭐</button>
+      <button onclick="wrong()">لا أعلم</button>
+    </div>
+  </div>
+
+  <!-- الشاشة 3 -->
+  <div class="screen" id="screen3">
+    <h1>🎉 إجابة صحيحة!</h1>
+    <p>واضح إن اليوم مو يوم عادي 😌</p>
+    <button onclick="goTo('screen4')">افتح الرسالة السرية 💌</button>
+  </div>
+
+  <!-- الشاشة 4 -->
+  <div class="screen" id="screen4">
+    <h2>رسالة خاصة لك يا عبد العزيز 🤍</h2>
+    <p>
+      في يوم ميلادك أحب أقول لك:<br>
+      انت شخصي المفضل دائما وابدا اتمنى تكون سنتك سعيده وجميلة وتحقق فيها كل اللي تتمناه وبختنا بوجودك
+    </p>
+    <p>
+      كل سنة وأنت أقرب لأحلامك و اسعد ايامك✨
+    </p>
+    <button onclick="goTo('screen5')">المفاجأة الأخيرة 🎁</button>
+  </div>
+
+  <!-- الشاشة 5 -->
+  <div class="screen" id="screen5">
+    <h1>🎂 happy birthday ezoo</h1>
+    <p>هذه الرسالة صُنعت خصيصًا لك بكامل الحب💫</p>
+    <p>أتمنى تكون ابتسمت… وهذا أهم فوز 🏆</p>
+  </div>
+
+<script>
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+  function wrong() {
+    alert('جرّب مرة ثانية 😄');
+  }
+</script>
+
+</body>
+</html>
